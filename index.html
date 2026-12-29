@@ -1,0 +1,1023 @@
+<!doctype html>
+<!--
+  ============================================================================
+  VoyageX — Travel India by TJ SPARK
+  ============================================================================
+  This is the ROOT file of the website: index.html
+
+  File structure of this website pack:
+    index.html          <- THIS FILE. Full website page structure / markup:
+                           header + navigation, hero + search, states,
+                           popular destinations, Arupadai Veedu, tour
+                           packages, destination guide, booking enquiry,
+                           contact, admin dashboard screen and footer.
+    style.css    <- All CSS styling for the website.
+                           Linked from this file with:
+                           <link rel="stylesheet" href="style.css">
+    script.js       <- All JavaScript for the website: the full catalog
+                           data (22 states, 164 destinations, 1,134
+                           surrounding spots, 19 tour packages) plus the
+                           interactivity that renders every screen
+                           (home, destinations, destination guide, packages,
+                           enquiry, contact and the admin dashboard)
+                           into the page structure below.
+                           Linked from this file with:
+                           <script src="script.js" defer></script>
+    *.jpg               <- All 235 photos (every destination photo,
+                           every surrounding-spot / attraction photo
+                           and the TJ SPARK logo). No image is skipped,
+                           reduced in count, or replaced by another
+                           place's photo.
+                           sit in this SAME root folder, next to
+                           index.html. There are NO subfolders at all,
+                           so phone uploads cannot lose the images.
+
+  Hosting: upload ALL 239 files in this folder to the ROOT of your
+  GitHub repo (no folders to preserve), in batches of under 100 files
+  at a time (see README.md), then deploy that repo on Vercel or
+  Netlify with no build command. index.html stays at the root, next to
+  style.css, script.js and every one of the 235 .jpg photos.
+  ============================================================================
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="VoyageX by TJ SPARK — explore 164 destinations across 22 states of India, famous places around each destination, where to eat, the specific hotel to stay in, and tour packages including the Arupadai Veedu Murugan circuit." />
+    <link rel="icon" href="tj-spark-emblem.jpg" />
+    <title>VoyageX — Travel India by TJ SPARK</title>
+
+    <!-- CSS file linked into this HTML file -->
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <!--
+      #root is the main container of the website. The full page structure is
+      written inside it below. When script.js loads, the JavaScript
+      renders the interactive VoyageX screens into this same container.
+    -->
+    <div id="root">
+      <div class="min-h-screen bg-[var(--bg)] pb-20 text-[var(--text)] md:pb-0">
+
+        <!-- ================= HEADER / NAVIGATION ================= -->
+        <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur pt-safe">
+          <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
+            <!-- TJ SPARK logo + VoyageX title -->
+            <a href="#home" aria-label="VoyageX home" class="flex items-center gap-2">
+              <img src="tj-spark-emblem.jpg" alt="TJ SPARK logo"
+                class="h-11 w-[52px] shrink-0 rounded-xl bg-white object-cover shadow-md ring-1 ring-black/10 sm:h-12 sm:w-14" />
+              <span class="text-left leading-none">
+                <span class="font-display block text-2xl font-bold tracking-tight">Voyage<span class="text-[var(--accent2)]">X</span></span>
+                <span class="text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)]">by TJ SPARK • Travel India</span>
+              </span>
+            </a>
+
+            <!-- Main navigation (desktop) -->
+            <nav class="ml-auto hidden items-center gap-1 md:flex" aria-label="Main">
+              <a href="#home" class="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white">Home</a>
+              <a href="#states" class="rounded-full px-4 py-2 text-sm font-semibold text-[var(--dim)] hover:text-[var(--text)]">Destinations</a>
+              <a href="#packages" class="rounded-full px-4 py-2 text-sm font-semibold text-[var(--dim)] hover:text-[var(--text)]">Tour Packages</a>
+              <a href="#contact" class="rounded-full px-4 py-2 text-sm font-semibold text-[var(--dim)] hover:text-[var(--text)]">Contact</a>
+              <a href="#admin" class="rounded-full px-4 py-2 text-sm font-semibold text-[var(--dim)] hover:text-[var(--text)]">Admin</a>
+              <a href="#enquiry" class="ml-2 rounded-full bg-[var(--accent2)] px-5 py-2 text-sm font-bold text-[#231600]">Enquire Now</a>
+            </nav>
+
+            <!-- Mobile menu button -->
+            <button type="button" aria-label="Open menu" aria-expanded="false"
+              class="ml-auto rounded-full border border-[var(--border)] p-2 md:hidden">☰</button>
+          </div>
+
+          <!-- Mobile navigation -->
+          <nav class="border-t border-[var(--border)] px-4 py-3 md:hidden" aria-label="Mobile">
+            <a href="#home" class="block w-full rounded-xl bg-[var(--accent)] px-4 py-3 text-left font-semibold text-white">Home</a>
+            <a href="#states" class="block w-full rounded-xl px-4 py-3 text-left font-semibold">Destinations</a>
+            <a href="#packages" class="block w-full rounded-xl px-4 py-3 text-left font-semibold">Tour Packages</a>
+            <a href="#contact" class="block w-full rounded-xl px-4 py-3 text-left font-semibold">Contact</a>
+            <a href="#admin" class="block w-full rounded-xl px-4 py-3 text-left font-semibold">Admin</a>
+            <a href="#enquiry" class="mt-2 block w-full rounded-xl bg-[var(--accent2)] px-4 py-3 text-center font-bold text-[#231600]">Enquire Now</a>
+          </nav>
+        </header>
+
+        <main>
+          <!-- ================= HERO + SEARCH ================= -->
+          <section class="relative" id="home">
+            <img src="rameswaram.jpg" alt="Ramanathaswamy Temple gopuram, Rameswaram"
+              class="h-[520px] w-full object-cover sm:h-[560px]" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10"></div>
+            <div class="absolute inset-0 flex items-end">
+              <div class="mx-auto w-full max-w-7xl px-4 pb-10 text-white">
+                <p class="text-xs font-bold uppercase tracking-[0.25em] text-[var(--accent2)]">
+                  All over India • 22 states • 164 destinations
+                </p>
+                <h1 class="font-display mt-2 max-w-3xl text-4xl font-bold leading-tight sm:text-6xl">
+                  Pick a place. We show you everything around it.
+                </h1>
+                <p class="mt-3 max-w-2xl text-white/90 sm:text-lg">
+                  Famous temples, where to eat, the specific hotel to stay in, what to see nearby —
+                  complete guides and tour packages across India, deepest in Tamil Nadu, Kerala,
+                  Karnataka and Andhra Pradesh.
+                </p>
+
+                <!-- Destination search box -->
+                <form class="mt-6 max-w-2xl" role="search" aria-label="Search destinations">
+                  <div class="flex items-center gap-2 rounded-full bg-white p-1.5 shadow-xl">
+                    <label class="sr-only" for="hero-search">Search destinations</label>
+                    <input id="hero-search" type="search" name="q"
+                      placeholder="Search Rameswaram, Palani, Agra, Jaipur, Goa…"
+                      class="min-w-0 flex-1 bg-transparent px-3 text-[15px] text-[#1d2422] outline-none placeholder:text-[#7a8580]" />
+                    <button type="submit" aria-label="Search"
+                      class="shrink-0 rounded-full bg-[var(--accent)] px-5 py-2.5 font-semibold text-white">Search</button>
+                  </div>
+                </form>
+
+                <!-- Quick destination shortcuts -->
+                <div class="mt-4 flex flex-wrap gap-2 text-sm">
+                  <a href="#popular" class="rounded-full bg-white/15 px-4 py-1.5 font-medium backdrop-blur hover:bg-white/30">Rameswaram</a>
+                  <a href="#arupadai" class="rounded-full bg-white/15 px-4 py-1.5 font-medium backdrop-blur hover:bg-white/30">Palani</a>
+                  <a href="#popular" class="rounded-full bg-white/15 px-4 py-1.5 font-medium backdrop-blur hover:bg-white/30">Agra</a>
+                  <a href="#popular" class="rounded-full bg-white/15 px-4 py-1.5 font-medium backdrop-blur hover:bg-white/30">Jaipur</a>
+                  <a href="#popular" class="rounded-full bg-white/15 px-4 py-1.5 font-medium backdrop-blur hover:bg-white/30">Goa</a>
+                  <a href="#popular" class="rounded-full bg-white/15 px-4 py-1.5 font-medium backdrop-blur hover:bg-white/30">Varanasi</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= EXPLORE BY STATE (22 states) ================= -->
+          <section class="mx-auto max-w-7xl px-4 py-12" id="states">
+            <div class="mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--terra)]">Start with a state</p>
+              <h2 class="font-display mt-1 text-3xl font-bold sm:text-4xl">Explore by state</h2>
+              <p class="mt-2 max-w-2xl text-[var(--dim)]">
+                Many places in Tamil Nadu, Kerala, Karnataka and Andhra Pradesh — plus the best of
+                every other corner of India. Every state has at least 5 destinations; Tamil Nadu has
+                46 places covering all 38 districts, and Goa has 9 famous spots.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="madurai.jpg" alt="Tamil Nadu" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Tamil Nadu</span>
+                  <span class="text-xs text-white/85">46 destinations • all 38 districts</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="alleppey.jpg" alt="Kerala" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Kerala</span>
+                  <span class="text-xs text-white/85">Backwaters, tea gardens &amp; God's Own Country</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="hampi.jpg" alt="Karnataka" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Karnataka</span>
+                  <span class="text-xs text-white/85">Palaces, ruins &amp; coffee country</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="tirupati.jpg" alt="Andhra Pradesh" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Andhra Pradesh</span>
+                  <span class="text-xs text-white/85">Sacred hills &amp; a long golden coast</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="goa.jpg" alt="Goa" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Goa</span>
+                  <span class="text-xs text-white/85">9 destinations • beaches, shacks &amp; susegad</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="rann-of-kutch.jpg" alt="Gujarat" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Gujarat</span>
+                  <span class="text-xs text-white/85">Statues, shrines &amp; the white desert</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="hyderabad.jpg" alt="Telangana" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Telangana</span>
+                  <span class="text-xs text-white/85">Charminar, biryani &amp; a tech capital</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="mumbai.jpg" alt="Maharashtra" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Maharashtra</span>
+                  <span class="text-xs text-white/85">Mumbai dreams &amp; Sai Baba's Shirdi</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="jaipur.jpg" alt="Rajasthan" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Rajasthan</span>
+                  <span class="text-xs text-white/85">Forts, palaces &amp; royal cities</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="delhi.jpg" alt="Delhi" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Delhi</span>
+                  <span class="text-xs text-white/85">The capital of empires</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="agra.jpg" alt="Uttar Pradesh" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Uttar Pradesh</span>
+                  <span class="text-xs text-white/85">Taj Mahal &amp; the eternal city</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="rishikesh.jpg" alt="Uttarakhand" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Uttarakhand</span>
+                  <span class="text-xs text-white/85">Where the Ganga meets the Himalayas</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="manali.jpg" alt="Himachal Pradesh" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Himachal Pradesh</span>
+                  <span class="text-xs text-white/85">Snow peaks &amp; mountain towns</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="amritsar.jpg" alt="Punjab" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Punjab</span>
+                  <span class="text-xs text-white/85">Golden Temple &amp; hearty food</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="kolkata.jpg" alt="West Bengal" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">West Bengal</span>
+                  <span class="text-xs text-white/85">Kolkata soul &amp; Darjeeling tea</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="puri.jpg" alt="Odisha" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Odisha</span>
+                  <span class="text-xs text-white/85">Jagannath's temple city</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="ujjain.jpg" alt="Madhya Pradesh" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Madhya Pradesh</span>
+                  <span class="text-xs text-white/85">Heart of India</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="srinagar.jpg" alt="Jammu and Kashmir" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Jammu &amp; Kashmir</span>
+                  <span class="text-xs text-white/85">Paradise on earth</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="leh.jpg" alt="Ladakh" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Ladakh</span>
+                  <span class="text-xs text-white/85">High-altitude lakes &amp; monasteries</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="kaziranga.jpg" alt="Assam" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Assam</span>
+                  <span class="text-xs text-white/85">Rhinos, tea &amp; the Brahmaputra</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="shillong.jpg" alt="Meghalaya" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Meghalaya</span>
+                  <span class="text-xs text-white/85">Abode of clouds</span>
+                </span>
+              </a>
+              <a href="#popular" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="gangtok.jpg" alt="Sikkim" loading="lazy" class="h-44 w-full object-cover sm:h-56" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white sm:p-4">
+                  <span class="font-display block text-lg font-bold leading-tight sm:text-xl">Sikkim</span>
+                  <span class="text-xs text-white/85">Kanchenjunga views &amp; monasteries</span>
+                </span>
+              </a>
+            </div>
+          </section>
+
+          <!-- ================= MOST POPULAR PLACES IN INDIA ================= -->
+          <section class="bg-[var(--surface2)]/60 py-12" id="popular">
+            <div class="mx-auto max-w-7xl px-4">
+              <div class="flex flex-wrap items-end justify-between gap-3">
+                <div class="mb-6">
+                  <p class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--terra)]">Most visited in India</p>
+                  <h2 class="font-display mt-1 text-3xl font-bold sm:text-4xl">India's most popular places</h2>
+                </div>
+                <a href="#states" class="mb-6 font-bold text-[var(--accent)]">View all 164 →</a>
+              </div>
+
+              <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Destination card: Agra -->
+                <article class="card-hover overflow-hidden rounded-3xl bg-[var(--surface)] text-left shadow-sm ring-1 ring-[var(--border)]">
+                  <span class="relative block">
+                    <img src="agra.jpg" alt="Agra, Uttar Pradesh" loading="lazy" class="h-52 w-full object-cover sm:h-56" />
+                    <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Heritage City</span>
+                    <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#0b4f4a]">October – March</span>
+                  </span>
+                  <span class="block p-4">
+                    <span class="flex items-baseline gap-2">
+                      <span class="font-display text-xl font-bold">Agra</span>
+                      <span class="text-sm text-[var(--dim)]">ஆக்ரா</span>
+                    </span>
+                    <span class="mt-0.5 block text-xs font-medium text-[var(--dim)]">Agra district, Uttar Pradesh</span>
+                    <span class="mt-2 line-clamp-2 block text-sm text-[var(--dim)]">Home of the Taj Mahal</span>
+                    <span class="mt-2 block text-[13px] font-semibold text-[var(--accent)]">Stay: The Oberoi Amarvilas, Agra</span>
+                    <a href="#guide" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[var(--accent)]">Explore guide →</a>
+                  </span>
+                </article>
+
+                <!-- Destination card: Varanasi -->
+                <article class="card-hover overflow-hidden rounded-3xl bg-[var(--surface)] text-left shadow-sm ring-1 ring-[var(--border)]">
+                  <span class="relative block">
+                    <img src="varanasi.jpg" alt="Varanasi, Uttar Pradesh" loading="lazy" class="h-52 w-full object-cover sm:h-56" />
+                    <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Temple City</span>
+                    <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#0b4f4a]">October – March</span>
+                  </span>
+                  <span class="block p-4">
+                    <span class="flex items-baseline gap-2">
+                      <span class="font-display text-xl font-bold">Varanasi</span>
+                      <span class="text-sm text-[var(--dim)]">வாரணாசி</span>
+                    </span>
+                    <span class="mt-0.5 block text-xs font-medium text-[var(--dim)]">Varanasi district, Uttar Pradesh</span>
+                    <span class="mt-2 line-clamp-2 block text-sm text-[var(--dim)]">The eternal city on the Ganga</span>
+                    <span class="mt-2 block text-[13px] font-semibold text-[var(--accent)]">Stay: BrijRama Palace, Varanasi</span>
+                    <a href="#guide" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[var(--accent)]">Explore guide →</a>
+                  </span>
+                </article>
+
+                <!-- Destination card: Jaipur -->
+                <article class="card-hover overflow-hidden rounded-3xl bg-[var(--surface)] text-left shadow-sm ring-1 ring-[var(--border)]">
+                  <span class="relative block">
+                    <img src="jaipur.jpg" alt="Jaipur, Rajasthan" loading="lazy" class="h-52 w-full object-cover sm:h-56" />
+                    <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Heritage City</span>
+                    <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#0b4f4a]">October – March</span>
+                  </span>
+                  <span class="block p-4">
+                    <span class="flex items-baseline gap-2">
+                      <span class="font-display text-xl font-bold">Jaipur</span>
+                      <span class="text-sm text-[var(--dim)]">ஜெய்ப்பூர்</span>
+                    </span>
+                    <span class="mt-0.5 block text-xs font-medium text-[var(--dim)]">Jaipur district, Rajasthan</span>
+                    <span class="mt-2 line-clamp-2 block text-sm text-[var(--dim)]">The Pink City</span>
+                    <span class="mt-2 block text-[13px] font-semibold text-[var(--accent)]">Stay: ITC Rajputana, Jaipur</span>
+                    <a href="#guide" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[var(--accent)]">Explore guide →</a>
+                  </span>
+                </article>
+
+                <!-- Destination card: Goa -->
+                <article class="card-hover overflow-hidden rounded-3xl bg-[var(--surface)] text-left shadow-sm ring-1 ring-[var(--border)]">
+                  <span class="relative block">
+                    <img src="goa.jpg" alt="Goa" loading="lazy" class="h-52 w-full object-cover sm:h-56" />
+                    <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Beach</span>
+                    <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#0b4f4a]">November – February</span>
+                  </span>
+                  <span class="block p-4">
+                    <span class="flex items-baseline gap-2">
+                      <span class="font-display text-xl font-bold">Goa</span>
+                      <span class="text-sm text-[var(--dim)]">கோவா</span>
+                    </span>
+                    <span class="mt-0.5 block text-xs font-medium text-[var(--dim)]">North &amp; South Goa district, Goa</span>
+                    <span class="mt-2 line-clamp-2 block text-sm text-[var(--dim)]">Beaches, churches &amp; susegad</span>
+                    <span class="mt-2 block text-[13px] font-semibold text-[var(--accent)]">Stay: Taj Fort Aguada Resort &amp; Spa, Candolim</span>
+                    <a href="#guide" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[var(--accent)]">Explore guide →</a>
+                  </span>
+                </article>
+
+                <!-- Destination card: Alleppey -->
+                <article class="card-hover overflow-hidden rounded-3xl bg-[var(--surface)] text-left shadow-sm ring-1 ring-[var(--border)]">
+                  <span class="relative block">
+                    <img src="alleppey.jpg" alt="Alleppey, Kerala" loading="lazy" class="h-52 w-full object-cover sm:h-56" />
+                    <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Backwaters</span>
+                    <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#0b4f4a]">October – March</span>
+                  </span>
+                  <span class="block p-4">
+                    <span class="flex items-baseline gap-2">
+                      <span class="font-display text-xl font-bold">Alleppey</span>
+                      <span class="text-sm text-[var(--dim)]">ஆலப்புழை</span>
+                    </span>
+                    <span class="mt-0.5 block text-xs font-medium text-[var(--dim)]">Alappuzha district, Kerala</span>
+                    <span class="mt-2 line-clamp-2 block text-sm text-[var(--dim)]">Venice of the East</span>
+                    <span class="mt-2 block text-[13px] font-semibold text-[var(--accent)]">Stay: Ramada by Wyndham, Alleppey</span>
+                    <a href="#guide" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[var(--accent)]">Explore guide →</a>
+                  </span>
+                </article>
+
+                <!-- Destination card: Srinagar -->
+                <article class="card-hover overflow-hidden rounded-3xl bg-[var(--surface)] text-left shadow-sm ring-1 ring-[var(--border)]">
+                  <span class="relative block">
+                    <img src="srinagar.jpg" alt="Srinagar, Jammu and Kashmir" loading="lazy" class="h-52 w-full object-cover sm:h-56" />
+                    <span class="absolute left-3 top-3 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">Hill / Lake City</span>
+                    <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#0b4f4a]">March – October</span>
+                  </span>
+                  <span class="block p-4">
+                    <span class="flex items-baseline gap-2">
+                      <span class="font-display text-xl font-bold">Srinagar</span>
+                      <span class="text-sm text-[var(--dim)]">ஸ்ரீநகர்</span>
+                    </span>
+                    <span class="mt-0.5 block text-xs font-medium text-[var(--dim)]">Srinagar district, Jammu &amp; Kashmir</span>
+                    <span class="mt-2 line-clamp-2 block text-sm text-[var(--dim)]">Houseboats on Dal Lake</span>
+                    <span class="mt-2 block text-[13px] font-semibold text-[var(--accent)]">Stay: The Lalit Grand Palace, Srinagar</span>
+                    <a href="#guide" class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[var(--accent)]">Explore guide →</a>
+                  </span>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= ARUPADAI VEEDU — SIX MURUGAN TEMPLES ================= -->
+          <section class="mx-auto max-w-7xl px-4 py-12" id="arupadai">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div class="mb-6">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--terra)]">அறுபடை வீடு · Arupadai Veedu</p>
+                <h2 class="font-display mt-1 text-3xl font-bold sm:text-4xl">Six abodes of Lord Murugan</h2>
+                <p class="mt-2 max-w-2xl text-[var(--dim)]">
+                  All six sacred Murugan temples in one circuit — Thiruparankundram, Thiruchendur,
+                  Palani, Swamimalai, Thiruthani and Pazhamudhircholai.
+                </p>
+              </div>
+              <a href="#packages" class="mb-6 rounded-full bg-[var(--accent2)] px-6 py-3 font-bold text-[#231600]">
+                View Arupadai package · 6 days · ₹21,999
+              </a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
+              <a href="#guide" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="thiruparankundram.jpg" alt="Thiruparankundram Murugan temple" loading="lazy" class="h-44 w-full object-cover sm:h-52" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--accent2)]">1 · Thiruparankundram</span>
+                  <span class="font-display block text-base font-bold leading-tight">Thiruparankundram</span>
+                </span>
+              </a>
+              <a href="#guide" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="thiruchendur.jpg" alt="Thiruchendur Murugan temple" loading="lazy" class="h-44 w-full object-cover sm:h-52" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--accent2)]">2 · Thiruchendur</span>
+                  <span class="font-display block text-base font-bold leading-tight">Thiruchendur</span>
+                </span>
+              </a>
+              <a href="#guide" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="palani.jpg" alt="Palani Murugan temple" loading="lazy" class="h-44 w-full object-cover sm:h-52" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--accent2)]">3 · Palani</span>
+                  <span class="font-display block text-base font-bold leading-tight">Palani</span>
+                </span>
+              </a>
+              <a href="#guide" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="swamimalai.jpg" alt="Swamimalai Murugan temple" loading="lazy" class="h-44 w-full object-cover sm:h-52" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--accent2)]">4 · Swamimalai</span>
+                  <span class="font-display block text-base font-bold leading-tight">Swamimalai</span>
+                </span>
+              </a>
+              <a href="#guide" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="thiruthani.jpg" alt="Thiruthani Murugan temple" loading="lazy" class="h-44 w-full object-cover sm:h-52" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--accent2)]">5 · Thiruthani</span>
+                  <span class="font-display block text-base font-bold leading-tight">Thiruthani</span>
+                </span>
+              </a>
+              <a href="#guide" class="card-hover relative block overflow-hidden rounded-3xl text-left">
+                <img src="pazhamudhircholai.jpg" alt="Pazhamudhircholai Murugan temple" loading="lazy" class="h-44 w-full object-cover sm:h-52" />
+                <span class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></span>
+                <span class="absolute inset-x-0 bottom-0 p-3 text-white">
+                  <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--accent2)]">6 · Pazhamudhircholai</span>
+                  <span class="font-display block text-base font-bold leading-tight">Pazhamudhircholai</span>
+                </span>
+              </a>
+            </div>
+          </section>
+
+          <!-- ================= TOUR PACKAGES ================= -->
+          <section class="mx-auto max-w-7xl px-4 py-12" id="packages">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div class="mb-6">
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--terra)]">Ready-made journeys</p>
+                <h2 class="font-display mt-1 text-3xl font-bold sm:text-4xl">Popular tour packages</h2>
+                <p class="mt-2 max-w-2xl text-[var(--dim)]">
+                  Indicative starting prices per person — send an enquiry for your exact dates and group size.
+                  VoyageX has 19 tour packages in total.
+                </p>
+              </div>
+              <a href="#enquiry" class="mb-6 font-bold text-[var(--accent)]">All packages →</a>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <!-- Package card: Arupadai Veedu -->
+              <article class="card-hover overflow-hidden rounded-3xl bg-[var(--surface)] text-left shadow-sm ring-1 ring-[var(--border)]">
+                <span class="relative block">
+                  <img src="palani.jpg" alt="Arupadai Veedu — Six Murugan Temples Circuit" loading="lazy" class="h-48 w-full object-cover" />
+                  <span class="absolute left-3 top-3 rounded-full bg-[var(--accent2)] px-3 py-1 text-xs font-bold text-[#231600]">6 Days</span>
+                </span>
+                <span class="block p-4">
+                  <span class="font-display block text-xl font-bold leading-snug">Arupadai Veedu — Six Murugan Temples Circuit</span>
+                  <span class="mt-1 block text-xs font-medium text-[var(--dim)]">Madurai → Thiruparankundram → Thiruchendur → Palani → Swamimalai → Thiruthani → Pazhamudhircholai</span>
+                  <span class="mt-2 line-clamp-2 block text-sm text-[var(--dim)]">The complete Arupadai Veedu yatra — all six sacred abodes of Lord Murugan in one devotional circuit, with Madurai Meenakshi darshan included.</span>
+                  <span class="mt-3 flex items-end justify-between">
+                    <span>
+                      <span class="block text-[11px] uppercase tracking-wide text-[var(--dim)]">Starting from</span>
+                      <span class="text-xl font-extrabold text-[var(--accent)]">₹21,999</span>
+                      <span class="text-xs text-[var(--dim)]"> /person</span>
+                    </span>
+                    <a href="#enquiry" class="inline-flex items-center gap-1 text-sm font-bold text-[var(--terra)]">View plan →</a>
+                  </span>
+                </span>
+              </article>
+
+              <!-- Package card: Golden Triangle -->
+              <article class="card-hover overflow-hidden rounded-3xl bg-[var(--surface)] text-left shadow-sm ring-1 ring-[var(--border)]">
+                <span class="relative block">
+                  <img src="agra.jpg" alt="Golden Triangle — Delhi, Agra, Jaipur" loading="lazy" class="h-48 w-full object-cover" />
+                  <span class="absolute left-3 top-3 rounded-full bg-[var(--accent2)] px-3 py-1 text-xs font-bold text-[#231600]">5 Days</span>
+                </span>
+                <span class="block p-4">
+                  <span class="font-display block text-xl font-bold leading-snug">Golden Triangle — Delhi, Agra, Jaipur</span>
+                  <span class="mt-1 block text-xs font-medium text-[var(--dim)]">Delhi → Agra → Jaipur</span>
+                  <span class="mt-2 line-clamp-2 block text-sm text-[var(--dim)]">India's classic first journey — the capital, the Taj Mahal at sunrise, and the Pink City's forts and bazaars.</span>
+                  <span class="mt-3 flex items-end justify-between">
+                    <span>
+                      <span class="block text-[11px] uppercase tracking-wide text-[var(--dim)]">Starting from</span>
+                      <span class="text-xl font-extrabold text-[var(--accent)]">₹28,999</span>
+                      <span class="text-xs text-[var(--dim)]"> /person</span>
+                    </span>
+                    <a href="#enquiry" class="inline-flex items-center gap-1 text-sm font-bold text-[var(--terra)]">View plan →</a>
+                  </span>
+                </span>
+              </article>
+
+              <!-- Package card: Kerala Backwater & Tea Trail -->
+              <article class="card-hover overflow-hidden rounded-3xl bg-[var(--surface)] text-left shadow-sm ring-1 ring-[var(--border)]">
+                <span class="relative block">
+                  <img src="alleppey.jpg" alt="Kerala Backwater and Tea Trail" loading="lazy" class="h-48 w-full object-cover" />
+                  <span class="absolute left-3 top-3 rounded-full bg-[var(--accent2)] px-3 py-1 text-xs font-bold text-[#231600]">5 Days</span>
+                </span>
+                <span class="block p-4">
+                  <span class="font-display block text-xl font-bold leading-snug">Kerala Backwater &amp; Tea Trail</span>
+                  <span class="mt-1 block text-xs font-medium text-[var(--dim)]">Kochi → Munnar → Alleppey</span>
+                  <span class="mt-2 line-clamp-2 block text-sm text-[var(--dim)]">Spice-scented Kochi, misty Munnar tea slopes, and a slow houseboat drift through the Alleppey backwaters.</span>
+                  <span class="mt-3 flex items-end justify-between">
+                    <span>
+                      <span class="block text-[11px] uppercase tracking-wide text-[var(--dim)]">Starting from</span>
+                      <span class="text-xl font-extrabold text-[var(--accent)]">₹23,999</span>
+                      <span class="text-xs text-[var(--dim)]"> /person</span>
+                    </span>
+                    <a href="#enquiry" class="inline-flex items-center gap-1 text-sm font-bold text-[var(--terra)]">View plan →</a>
+                  </span>
+                </span>
+              </article>
+            </div>
+          </section>
+
+          <!-- ================= BOOKING CALL-TO-ACTION ================= -->
+          <section class="mx-auto max-w-7xl px-4 pb-14">
+            <div class="grid gap-4 rounded-3xl bg-[var(--accent)] p-6 text-white sm:p-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+              <div>
+                <h2 class="font-display text-3xl font-bold sm:text-4xl">Planning a temple trip or family holiday?</h2>
+                <p class="mt-2 text-white/85">
+                  Tell us the place and dates. We arrange stays, cabs, darshan guidance and a day-wise
+                  plan — one enquiry, everything handled.
+                </p>
+                <div class="mt-5 flex flex-wrap gap-4 text-sm font-medium">
+                  <span>✓ 164 destination guides</span>
+                  <span>✓ 1,134 attractions with details</span>
+                  <span>✓ 19 tour packages</span>
+                </div>
+              </div>
+              <a href="#enquiry"
+                class="rounded-full bg-[var(--accent2)] px-8 py-4 text-center text-lg font-bold text-[#231600] lg:justify-self-end">
+                Send booking enquiry
+              </a>
+            </div>
+          </section>
+
+          <!-- ================= DESTINATION GUIDE =================
+               Every destination page follows this same structure:
+               hero photo, overview, best time / ideal days / how to reach,
+               famous surrounding spots, where to eat, the specific
+               recommended hotel, travel tips and an enquiry form.
+               The JavaScript fills this structure for all 164 destinations.
+               Rameswaram is written out below as the example guide. -->
+          <section class="mx-auto max-w-7xl px-4 py-12" id="guide">
+            <div class="mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--terra)]">Destination guide</p>
+              <h2 class="font-display mt-1 text-3xl font-bold sm:text-4xl">Rameswaram <span class="text-xl text-[var(--dim)]">ராமேஸ்வரம்</span></h2>
+              <p class="mt-2 max-w-2xl text-[var(--dim)]">The island where Rama worshipped Shiva — Ramanathapuram district, Tamil Nadu.</p>
+            </div>
+
+            <img src="rameswaram.jpg" alt="Ramanathaswamy Temple gopuram, Rameswaram" loading="lazy"
+              class="h-72 w-full rounded-3xl object-cover sm:h-96" />
+
+            <div class="mt-6 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+              <div class="rounded-3xl bg-[var(--surface)] p-6 ring-1 ring-[var(--border)]">
+                <h3 class="font-display text-2xl font-bold">Overview</h3>
+                <p class="mt-2 leading-relaxed text-[var(--dim)]">
+                  Rameswaram sits on Pamban Island between the Gulf of Mannar and Palk Bay. One of the
+                  four Char Dham pilgrimage towns and home to a Jyotirlinga, it pairs deep devotion
+                  with sea bridges, a ghost town at land's end, and the memorial of Dr. A.P.J. Abdul
+                  Kalam, who was born here.
+                </p>
+
+                <h3 class="font-display mt-8 text-2xl font-bold">Famous places around Rameswaram</h3>
+                <ul class="mt-3 space-y-3">
+                  <li class="rounded-2xl bg-[var(--surface2)]/60 p-4 ring-1 ring-[var(--border)]">
+                    <p class="font-bold">Ramanathaswamy Temple <span class="text-xs font-semibold text-[var(--dim)]">· Temple · In town</span></p>
+                    <p class="mt-1 text-sm text-[var(--dim)]">A Jyotirlinga shrine famous for some of India's longest temple corridors lined with carved pillars, and the 22 sacred theertham wells where pilgrims bathe. Early morning – evening; free darshan, special tickets at counter.</p>
+                  </li>
+                  <li class="rounded-2xl bg-[var(--surface2)]/60 p-4 ring-1 ring-[var(--border)]">
+                    <p class="font-bold">Pamban Bridge <span class="text-xs font-semibold text-[var(--dim)]">· Landmark · Approx. 10 km</span></p>
+                    <p class="mt-1 text-sm text-[var(--dim)]">India's first vertical-lift railway sea bridge (opened 2025) beside the road bridge — the classic arrival view over turquoise water and fishing boats. Best at golden hour.</p>
+                  </li>
+                  <li class="rounded-2xl bg-[var(--surface2)]/60 p-4 ring-1 ring-[var(--border)]">
+                    <p class="font-bold">Dhanushkodi &amp; Arichal Munai <span class="text-xs font-semibold text-[var(--dim)]">· Beach / Heritage · Approx. 20 km</span></p>
+                    <p class="mt-1 text-sm text-[var(--dim)]">The ghost town destroyed in the 1964 cyclone — ruined church, station and post office on a sand strip where the Bay of Bengal meets the Indian Ocean at land's end.</p>
+                  </li>
+                  <li class="rounded-2xl bg-[var(--surface2)]/60 p-4 ring-1 ring-[var(--border)]">
+                    <p class="font-bold">Dr. A.P.J. Abdul Kalam Memorial <span class="text-xs font-semibold text-[var(--dim)]">· Memorial · Approx. 3 km</span></p>
+                    <p class="mt-1 text-sm text-[var(--dim)]">A grand memorial at Peikarumbu honouring the former President, with exhibits from his life as a scientist and teacher.</p>
+                  </li>
+                  <li class="rounded-2xl bg-[var(--surface2)]/60 p-4 ring-1 ring-[var(--border)]">
+                    <p class="font-bold">Agni Theertham <span class="text-xs font-semibold text-[var(--dim)]">· Sacred Shore · In town</span></p>
+                    <p class="mt-1 text-sm text-[var(--dim)]">The sea-bathing ghat in front of the temple, busiest at sunrise as pilgrims take their first dip before darshan.</p>
+                  </li>
+                  <li class="rounded-2xl bg-[var(--surface2)]/60 p-4 ring-1 ring-[var(--border)]">
+                    <p class="font-bold">Gandhamadhana Parvatham <span class="text-xs font-semibold text-[var(--dim)]">· Viewpoint · Approx. 3 km</span></p>
+                    <p class="mt-1 text-sm text-[var(--dim)]">The island's highest point with Rama's footprints in a small shrine and a full view over Rameswaram and the sea.</p>
+                  </li>
+                </ul>
+                <p class="mt-3 text-sm text-[var(--dim)]">Rameswaram has 13 surrounding spots in the full guide; every destination has 6–7 or more.</p>
+              </div>
+
+              <aside class="space-y-4">
+                <div class="rounded-3xl bg-[var(--surface)] p-6 ring-1 ring-[var(--border)]">
+                  <h3 class="font-display text-xl font-bold">Trip facts</h3>
+                  <dl class="mt-3 space-y-2 text-sm">
+                    <div><dt class="font-bold">Best time to visit</dt><dd class="text-[var(--dim)]">October – March</dd></div>
+                    <div><dt class="font-bold">Ideal days</dt><dd class="text-[var(--dim)]">2 days</dd></div>
+                    <div><dt class="font-bold">How to reach</dt><dd class="text-[var(--dim)]">Trains cross the new Pamban vertical-lift rail bridge from Chennai and Madurai. By road via Mandapam over the Pamban road bridge; nearest airport Madurai (approx. 170 km).</dd></div>
+                  </dl>
+                </div>
+
+                <div class="rounded-3xl bg-[var(--surface)] p-6 ring-1 ring-[var(--border)]">
+                  <h3 class="font-display text-xl font-bold">VoyageX recommended hotel in Rameswaram</h3>
+                  <p class="mt-2 text-sm font-semibold text-[var(--accent)]">
+                    Hotel Daiwik, Rameswaram — comfortable family hotel near the temple, ideal for early
+                    theertham bath and darshan.
+                  </p>
+                  <p class="mt-2 text-sm text-[var(--dim)]">Every destination and every package names one specific recommended hotel like this.</p>
+                </div>
+
+                <div class="rounded-3xl bg-[var(--surface)] p-6 ring-1 ring-[var(--border)]">
+                  <h3 class="font-display text-xl font-bold">Where to eat</h3>
+                  <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--dim)]">
+                    <li>Signature: fresh seafood meals &amp; fish fry near the temple streets</li>
+                    <li>Must try: idli–sambar breakfasts, filter coffee, banana-leaf veg meals for pilgrims</li>
+                    <li>Where: small eateries around the temple and bus stand; seafood stalls towards Dhanushkodi road</li>
+                    <li>Note: many hotels near the temple serve pure-veg satvik food</li>
+                  </ul>
+                </div>
+
+                <div class="rounded-3xl bg-[var(--surface)] p-6 ring-1 ring-[var(--border)]">
+                  <h3 class="font-display text-xl font-bold">Travel tips</h3>
+                  <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--dim)]">
+                    <li>Start the 22-theertham bath early morning with a change of clothes.</li>
+                    <li>Dhanushkodi entry can stop in rough weather — check before you go.</li>
+                    <li>Dress modestly for temple darshan; phones are restricted inside.</li>
+                  </ul>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- ================= BOOKING ENQUIRY ================= -->
+          <section class="mx-auto max-w-3xl px-4 py-12" id="enquiry">
+            <h2 class="font-display text-3xl font-bold sm:text-4xl">Booking enquiry</h2>
+            <p class="mt-2 text-[var(--dim)]">Tell us where you want to go — we will call you back with a plan and exact price.</p>
+
+            <form class="mt-6 rounded-3xl bg-[var(--surface2)]/60 p-5 ring-1 ring-[var(--border)] sm:p-7" aria-label="Booking enquiry form">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--dim)]" for="enq-name">Your name *</label>
+                  <input id="enq-name" name="name" type="text" required maxlength="80" placeholder="e.g. Priya Sharma"
+                    class="w-full rounded-xl bg-[var(--surface)] px-3.5 py-2.5 text-[15px] ring-1 ring-[var(--border)] outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--dim)]" for="enq-phone">Phone / WhatsApp *</label>
+                  <input id="enq-phone" name="phone" type="tel" required minlength="7" maxlength="20" inputmode="tel" placeholder="98765 43210"
+                    class="w-full rounded-xl bg-[var(--surface)] px-3.5 py-2.5 text-[15px] ring-1 ring-[var(--border)] outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--dim)]" for="enq-email">Email (optional)</label>
+                  <input id="enq-email" name="email" type="email" maxlength="120" placeholder="you@example.com"
+                    class="w-full rounded-xl bg-[var(--surface)] px-3.5 py-2.5 text-[15px] ring-1 ring-[var(--border)] outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--dim)]" for="enq-destination">Destination</label>
+                  <!-- The JavaScript loads all 164 destinations into this list. -->
+                  <select id="enq-destination" name="destination"
+                    class="w-full rounded-xl bg-[var(--surface)] px-3.5 py-2.5 text-[15px] ring-1 ring-[var(--border)] outline-none">
+                    <option value="">Select destination…</option>
+                    <option>Rameswaram</option>
+                    <option>Palani</option>
+                    <option>Thiruchendur</option>
+                    <option>Madurai</option>
+                    <option>Kanyakumari</option>
+                    <option>Ooty</option>
+                    <option>Kodaikanal</option>
+                    <option>Munnar</option>
+                    <option>Alleppey</option>
+                    <option>Hampi</option>
+                    <option>Tirupati</option>
+                    <option>Agra</option>
+                    <option>Jaipur</option>
+                    <option>Goa</option>
+                    <option>Varanasi</option>
+                    <option>Srinagar</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--dim)]" for="enq-package">Tour package (optional)</label>
+                  <!-- The JavaScript loads all 19 packages into this list. -->
+                  <select id="enq-package" name="package"
+                    class="w-full rounded-xl bg-[var(--surface)] px-3.5 py-2.5 text-[15px] ring-1 ring-[var(--border)] outline-none">
+                    <option value="">No package — custom trip</option>
+                    <option>Arupadai Veedu — Six Murugan Temples Circuit (6 days)</option>
+                    <option>Golden Triangle — Delhi, Agra, Jaipur (5 days)</option>
+                    <option>Kerala Backwater &amp; Tea Trail (5 days)</option>
+                    <option>Rameswaram Divine Island Trip (2 days)</option>
+                    <option>Goa Beach Getaway (4 days)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--dim)]" for="enq-date">Travel date</label>
+                  <input id="enq-date" name="travelDate" type="date"
+                    class="w-full rounded-xl bg-[var(--surface)] px-3.5 py-2.5 text-[15px] ring-1 ring-[var(--border)] outline-none" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--dim)]" for="enq-travellers">Travellers</label>
+                  <input id="enq-travellers" name="travellers" type="number" min="1" max="100" value="2"
+                    class="w-full rounded-xl bg-[var(--surface)] px-3.5 py-2.5 text-[15px] ring-1 ring-[var(--border)] outline-none" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--dim)]" for="enq-message">Anything we should know?</label>
+                  <textarea id="enq-message" name="message" rows="3" maxlength="1000"
+                    placeholder="Hotel preference, darshan needs, senior citizens travelling…"
+                    class="w-full rounded-xl bg-[var(--surface)] px-3.5 py-2.5 text-[15px] ring-1 ring-[var(--border)] outline-none"></textarea>
+                </div>
+              </div>
+              <button type="submit"
+                class="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent2)] px-6 py-3.5 font-bold text-[#231600]">
+                Send enquiry
+              </button>
+              <p class="mt-2 text-center text-xs text-[var(--dim)]">No payment now — we confirm the plan and price first.</p>
+            </form>
+          </section>
+
+          <!-- ================= CONTACT + FAQ ================= -->
+          <section class="mx-auto max-w-5xl px-4 py-12" id="contact">
+            <div class="mb-6">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-[var(--terra)]">Contact VoyageX</p>
+              <h2 class="font-display mt-1 text-3xl font-bold sm:text-4xl">Talk to our travel team</h2>
+              <p class="mt-2 max-w-2xl text-[var(--dim)]">
+                Send an enquiry and we call you back. For faster planning, mention your destination,
+                dates and group size.
+              </p>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div class="rounded-3xl bg-[var(--surface)] p-6 ring-1 ring-[var(--border)]">
+                <h3 class="font-display mt-2 text-xl font-bold">Call-back enquiry</h3>
+                <p class="mt-1 text-sm text-[var(--dim)]">Fill the form — we ring you with a plan and exact price.</p>
+              </div>
+              <div class="rounded-3xl bg-[var(--surface)] p-6 ring-1 ring-[var(--border)]">
+                <h3 class="font-display mt-2 text-xl font-bold">Trip planning help</h3>
+                <p class="mt-1 text-sm text-[var(--dim)]">Temple circuits, family holidays, group tours and honeymoons.</p>
+              </div>
+              <div class="rounded-3xl bg-[var(--surface)] p-6 ring-1 ring-[var(--border)]">
+                <h3 class="font-display mt-2 text-xl font-bold">We cover</h3>
+                <p class="mt-1 text-sm text-[var(--dim)]">164 destinations across 22 states — all over India, deepest in Tamil Nadu, Kerala, Karnataka &amp; Andhra Pradesh.</p>
+              </div>
+            </div>
+
+            <div class="mt-10">
+              <h3 class="font-display text-3xl font-bold">Common questions</h3>
+              <div class="mt-4 space-y-3">
+                <details class="rounded-2xl bg-[var(--surface)] p-5 ring-1 ring-[var(--border)]">
+                  <summary class="cursor-pointer font-bold">How does booking work?</summary>
+                  <p class="mt-2 text-[15px] leading-relaxed text-[var(--dim)]">Send an enquiry with your destination and dates. We call back with a day-wise plan, hotel options and exact price. You confirm, then we book stays and cab.</p>
+                </details>
+                <details class="rounded-2xl bg-[var(--surface)] p-5 ring-1 ring-[var(--border)]">
+                  <summary class="cursor-pointer font-bold">Are package prices final?</summary>
+                  <p class="mt-2 text-[15px] leading-relaxed text-[var(--dim)]">Prices shown are indicative starting prices per person. Final price depends on dates, hotel category and group size — always confirmed before you pay anything.</p>
+                </details>
+                <details class="rounded-2xl bg-[var(--surface)] p-5 ring-1 ring-[var(--border)]">
+                  <summary class="cursor-pointer font-bold">Can you plan a custom temple circuit?</summary>
+                  <p class="mt-2 text-[15px] leading-relaxed text-[var(--dim)]">Yes — Murugan Arupadai, Char Dham, Jyotirlinga and Navagraha circuits are our speciality. Mention the temples in your enquiry.</p>
+                </details>
+                <details class="rounded-2xl bg-[var(--surface)] p-5 ring-1 ring-[var(--border)]">
+                  <summary class="cursor-pointer font-bold">Do you arrange only cab or only hotel?</summary>
+                  <p class="mt-2 text-[15px] leading-relaxed text-[var(--dim)]">Yes, tell us in the enquiry message and we will quote just what you need.</p>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= ADMIN DASHBOARD =================
+               Password-protected admin screen. Type the admin password to
+               open the dashboard (no Gmail / email login). The password is
+               never written in these files. Inside the dashboard the admin
+               can add or edit places with photo, surrounding spots,
+               packages, hotels, states, enquiries and the password. -->
+          <section class="mx-auto max-w-5xl px-4 py-12" id="admin">
+            <div class="mx-auto max-w-md rounded-3xl bg-[var(--surface)] p-6 text-center ring-1 ring-[var(--border)] sm:p-8">
+              <img src="tj-spark-emblem.jpg" alt="TJ SPARK logo"
+                class="mx-auto h-16 w-20 rounded-2xl bg-white object-cover ring-1 ring-black/10" />
+              <h2 class="font-display mt-4 text-3xl font-bold">Admin dashboard</h2>
+              <p class="mt-2 text-sm text-[var(--dim)]">
+                Enter the admin password to manage VoyageX places, packages and hotels.
+              </p>
+              <form class="mt-5 text-left" aria-label="Admin login form">
+                <label class="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--dim)]" for="admin-password">Admin password</label>
+                <input id="admin-password" name="password" type="password" autocomplete="current-password"
+                  placeholder="Type admin password"
+                  class="w-full rounded-xl bg-[var(--surface)] px-3 py-2.5 text-sm ring-1 ring-[var(--border)] outline-none" />
+                <button type="submit"
+                  class="mt-4 w-full rounded-full bg-[var(--accent)] px-6 py-3 font-bold text-white">
+                  Open Admin dashboard
+                </button>
+              </form>
+            </div>
+
+            <!-- Admin dashboard sections (shown after password login) -->
+            <div class="mt-8 rounded-3xl bg-[var(--surface)] p-6 ring-1 ring-[var(--border)]">
+              <h3 class="font-display text-2xl font-bold">Inside the Admin dashboard</h3>
+              <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Admin sections">
+                <span class="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white">Places</span>
+                <span class="rounded-full bg-[var(--surface2)] px-4 py-2 text-sm font-semibold">Surrounding spots</span>
+                <span class="rounded-full bg-[var(--surface2)] px-4 py-2 text-sm font-semibold">Packages</span>
+                <span class="rounded-full bg-[var(--surface2)] px-4 py-2 text-sm font-semibold">Hotels</span>
+                <span class="rounded-full bg-[var(--surface2)] px-4 py-2 text-sm font-semibold">States</span>
+                <span class="rounded-full bg-[var(--surface2)] px-4 py-2 text-sm font-semibold">Enquiries</span>
+                <span class="rounded-full bg-[var(--surface2)] px-4 py-2 text-sm font-semibold">Password</span>
+              </div>
+              <ul class="mt-4 list-disc space-y-1 pl-5 text-sm text-[var(--dim)]">
+                <li><strong>Places:</strong> add a new place with all details and photo, or edit any of the 164 destinations.</li>
+                <li><strong>Surrounding spots:</strong> add famous places around any destination.</li>
+                <li><strong>Packages:</strong> add or edit a tour package with itinerary, price and hotel.</li>
+                <li><strong>Hotels:</strong> add or change the specific recommended hotel for any place or package.</li>
+                <li><strong>States:</strong> add a new state or region.</li>
+                <li><strong>Enquiries:</strong> see booking enquiries and update their status.</li>
+                <li><strong>Password:</strong> change the admin password any time.</li>
+              </ul>
+              <p class="mt-4 text-sm text-[var(--dim)]">
+                Note: this static Netlify version shows the full website and admin screen. Saving admin
+                changes and enquiries works in the full VoyageX version with its database.
+              </p>
+            </div>
+          </section>
+        </main>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="bg-[#0b2e2b] text-white">
+          <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <div class="flex items-center gap-3">
+                <img src="tj-spark-logo.jpg" alt="TJ SPARK — Ignite Ideas. Inspire Futures."
+                  class="h-20 w-20 rounded-2xl bg-white object-cover shadow-md" />
+                <div>
+                  <p class="font-display text-3xl font-bold">Voyage<span class="text-[var(--accent2)]">X</span></p>
+                  <p class="text-xs font-semibold uppercase tracking-widest text-white/70">TJ SPARK</p>
+                  <p class="text-[11px] text-white/60">Ignite Ideas. Inspire Futures.</p>
+                </div>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-white/75">
+                A TJ SPARK travel brand. Complete destination guides and tour packages all over India —
+                temples, hills, backwaters and beaches, with a specific recommended hotel for every place.
+              </p>
+            </div>
+
+            <nav aria-label="States">
+              <p class="font-bold">States</p>
+              <ul class="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm text-white/80">
+                <li><a class="py-0.5 hover:text-white" href="#states">Tamil Nadu</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Kerala</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Karnataka</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Andhra Pradesh</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Gujarat</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Telangana</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Maharashtra</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Goa</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Rajasthan</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Delhi</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Uttar Pradesh</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Uttarakhand</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Himachal Pradesh</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Punjab</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">West Bengal</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Odisha</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Madhya Pradesh</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Jammu &amp; Kashmir</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Ladakh</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Assam</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Meghalaya</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#states">Sikkim</a></li>
+              </ul>
+            </nav>
+
+            <nav aria-label="Popular destinations">
+              <p class="font-bold">Popular destinations</p>
+              <ul class="mt-3 space-y-2 text-sm text-white/80">
+                <li><a class="py-0.5 hover:text-white" href="#popular">Agra</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#popular">Varanasi</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#popular">Jaipur</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#popular">Goa</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#popular">Alleppey</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#popular">Srinagar</a></li>
+              </ul>
+            </nav>
+
+            <nav aria-label="Company">
+              <p class="font-bold">VoyageX</p>
+              <ul class="mt-3 space-y-2 text-sm text-white/80">
+                <li><a class="py-0.5 hover:text-white" href="#packages">Tour packages</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#enquiry">Booking enquiry</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#contact">Contact &amp; FAQ</a></li>
+                <li><a class="py-0.5 hover:text-white" href="#admin">Admin dashboard</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="border-t border-white/15 py-4 text-center text-xs text-white/60">
+            VoyageX by TJ_SPARK — Travel • Explore • Experience. Timings, fees &amp; hotel availability can
+            change; please confirm locally before travel.
+          </div>
+        </footer>
+
+        <!-- ================= MOBILE BOTTOM NAVIGATION ================= -->
+        <nav aria-label="Quick navigation"
+          class="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur pb-safe md:hidden">
+          <div class="grid grid-cols-4">
+            <a href="#home" aria-current="page" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold text-[var(--accent)]">Home</a>
+            <a href="#states" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold text-[var(--dim)]">Places</a>
+            <a href="#packages" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold text-[var(--dim)]">Packages</a>
+            <a href="#enquiry" class="flex flex-col items-center gap-0.5 py-2 text-[11px] font-bold text-[var(--dim)]">Enquire</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <noscript>
+      VoyageX full interactive screens need JavaScript enabled. The page structure above is the
+      complete website markup; enable JavaScript to search all 164 destinations and open every guide.
+    </noscript>
+
+    <!-- JavaScript file linked into this HTML file.
+         script.js contains the full VoyageX catalog data and renders
+         every interactive screen into the #root structure above. -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
